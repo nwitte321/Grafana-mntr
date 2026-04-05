@@ -1,0 +1,21 @@
+from fastapi import FastAPI
+import psutil
+import time
+
+app = FastAPI()
+
+def get_system_metrics():
+    return {
+        "cpu_usage": psutil.cpu_percent(interval=1),
+        "memory_usage": psutil.virtual_memory().percent,
+        "disk_usage": psutil.disk_usage('/').percent,
+        "timestamp": time.time()
+    }
+
+@app.get("/metrics")
+def metrics():
+    return get_system_metrics()
+
+@app.get("/")
+def home():
+    return {"message": "CHUKWUEMEKA'S Grafana API is running"}
